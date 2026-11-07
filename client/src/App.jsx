@@ -128,7 +128,12 @@ export default function App() {
       setCurrentUser(data);
       setAuthForm({ name: '', email: '', password: '', role: 'User' });
     } catch (err) {
-      setAuthError(err.response?.data?.error || 'Authentication failed. Please check inputs.');
+      const message =
+      err.response?.data?.error ||
+      err.response?.data?.message ||
+      err.message ||
+      'Authentication failed. Please check inputs.';
+      setAuthError(typeof message === 'string' ? message : JSON.stringify(message));
     } finally {
       setAuthLoading(false);
     }
@@ -177,7 +182,12 @@ export default function App() {
       await fetchNotes();
       closeFormModal();
     } catch (err) {
-      setAppError(err.response?.data?.error || 'Failed to save note.');
+      const message =
+      err.response?.data?.error ||
+      err.response?.data?.message ||
+      err.message ||
+      'Failed to save note.';
+      setAppError(typeof message === 'string' ? message : JSON.stringify(message));
     } finally {
       setSubmitting(false);
     }
