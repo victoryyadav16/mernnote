@@ -19,9 +19,10 @@ import {
   Mail,
   UserCheck,
 } from 'lucide-react';
-
-const API_NOTES = '/api/notes';
-const API_AUTH = '/api/auth';
+const BACKEND_URL =
+  import.meta.env.VITE_API_URL || 'https://mernnote-kj4j.onrender.com';
+const API_NOTES = `${BACKEND_URL}/api/notes`;
+const API_AUTH = `${BACKEND_URL}/api/auth`;
 
 const CATEGORY_STYLES = {
   Personal: 'bg-blue-50 text-blue-700 border-blue-200',
@@ -128,12 +129,15 @@ export default function App() {
       setCurrentUser(data);
       setAuthForm({ name: '', email: '', password: '', role: 'User' });
     } catch (err) {
-      const message =
-      err.response?.data?.error ||
-      err.response?.data?.message ||
-      err.message ||
-      'Authentication failed. Please check inputs.';
-      setAuthError(typeof message === 'string' ? message : JSON.stringify(message));
+        let message = 'Authentication failed. Please check inputs.';
+        if (err.response?.data?.error) {
+          message = typeof err.response.data.error === 'string'
+            ? err.response.data.error
+            : JSON.stringify(err.response.data.error);
+        } else if (err.message) {
+          message = err.message;
+        }
+        setAuthError(message);
     } finally {
       setAuthLoading(false);
     }
