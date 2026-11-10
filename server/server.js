@@ -25,16 +25,16 @@ app.use('/api/notes', noteRoutes);
 
 
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`✅ Express server listening on port ${PORT}`);
+  console.log(`Express server listening on port ${PORT}`);
 });
 
 const mongoUri = process.env.MONGO_URI || process.env.MONGODB_URI;
 
 if (!mongoUri) {
-  console.error('❌ Missing MONGO_URI in server/.env');
+  console.error('Missing MONGO_URI in server/.env');
 } else {
   mongoose
     .connect(mongoUri)
-    .then(() => console.log('✅ Connected to MongoDB Atlas'))
-    .catch((err) => console.error('❌ MongoDB error:', err.message));
+    .then(() => console.log('Connected to MongoDB Atlas'))
+    .catch((err) => console.error('MongoDB error:', err.message));
 }

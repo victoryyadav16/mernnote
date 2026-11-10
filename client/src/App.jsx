@@ -38,13 +38,12 @@ const ROLE_BADGE = {
 };
 
 export default function App() {
-  // Auth state
   const [currentUser, setCurrentUser] = useState(() => {
     const saved = localStorage.getItem('mern_user');
     return saved ? JSON.parse(saved) : null;
   });
 
-  const [authMode, setAuthMode] = useState('login'); // 'login' or 'register'
+  const [authMode, setAuthMode] = useState('login'); 
   const [authForm, setAuthForm] = useState({
     name: '',
     email: '',
@@ -54,14 +53,12 @@ export default function App() {
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState('');
 
-  // Note app states
   const [notes, setNotes] = useState([]);
   const [loading, setLoading] = useState(false);
   const [appError, setAppError] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
 
-  // Modal states
   const [isFormModalOpen, setIsFormModalOpen] = useState(false);
   const [editingNote, setEditingNote] = useState(null);
   const [formData, setFormData] = useState({
@@ -72,11 +69,9 @@ export default function App() {
   });
   const [submitting, setSubmitting] = useState(false);
 
-  // Delete modal state
   const [noteToDelete, setNoteToDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
 
-  // Helper: get axios auth header config
   const getAuthConfig = () => {
     const token = currentUser?.token;
     return {
@@ -86,7 +81,6 @@ export default function App() {
     };
   };
 
-  // READ: Fetch notes from server
   const fetchNotes = async () => {
     if (!currentUser?.token) return;
     try {
@@ -111,7 +105,6 @@ export default function App() {
     }
   }, [currentUser]);
 
-  // Handle Authentication (Login & Register)
   const handleAuthSubmit = async (e) => {
     e.preventDefault();
     setAuthLoading(true);
@@ -149,7 +142,6 @@ export default function App() {
     setNotes([]);
   };
 
-  // Modal actions
   const openAddModal = () => {
     setEditingNote(null);
     setFormData({ title: '', content: '', category: 'Personal', isPinned: false });
@@ -224,7 +216,6 @@ export default function App() {
     }
   };
 
-  // Filter notes
   const filteredNotes = notes.filter((note) => {
     const matchesSearch =
       note.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -233,10 +224,7 @@ export default function App() {
       selectedCategory === 'All' || (note.category || 'Personal') === selectedCategory;
     return matchesSearch && matchesCategory;
   });
-
-  // =========================================================================
-  // VIEW 1: AUTHENTICATION SCREEN (LOGIN / REGISTER)
-  // =========================================================================
+  
   if (!currentUser) {
     return (
       <div className="min-h-screen bg-slate-100 flex items-center justify-center p-4">
@@ -377,12 +365,8 @@ export default function App() {
     );
   }
 
-  // =========================================================================
-  // VIEW 2: AUTHENTICATED NOTE DASHBOARD WITH ROLES
-  // =========================================================================
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      {/* Top Navbar */}
+    <div className="min-h-screen bg-slate-50 text-slate-900">     
       <header className="sticky top-0 z-20 bg-white border-b border-slate-200 shadow-xs">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -407,7 +391,6 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-3">
-            {/* Search */}
             <div className="relative flex-1 sm:w-56">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
@@ -418,8 +401,6 @@ export default function App() {
                 className="w-full pl-9 pr-3 py-1.5 text-sm bg-slate-100 border border-transparent rounded-lg focus:bg-white focus:border-indigo-500 focus:outline-none transition"
               />
             </div>
-
-            {/* Add Note Button */}
             <button
               onClick={openAddModal}
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg shadow-xs transition cursor-pointer"
@@ -427,8 +408,6 @@ export default function App() {
               <Plus className="w-4 h-4" />
               <span>Add</span>
             </button>
-
-            {/* Logout Button */}
             <button
               onClick={handleLogout}
               title="Logout"
@@ -439,10 +418,7 @@ export default function App() {
           </div>
         </div>
       </header>
-
-      {/* Main Container */}
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-6">
-        {/* Role privilege notice */}
         <div className="mb-6 p-3 bg-indigo-50/60 border border-indigo-100 rounded-xl flex items-center justify-between text-xs text-indigo-900">
           <div className="flex items-center gap-2">
             <Shield className="w-4 h-4 text-indigo-600" />
@@ -466,8 +442,6 @@ export default function App() {
             </button>
           </div>
         )}
-
-        {/* Categories */}
         <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-6">
           {['All', 'Personal', 'Work', 'Ideas', 'Urgent'].map((cat) => (
             <button
@@ -483,8 +457,6 @@ export default function App() {
             </button>
           ))}
         </div>
-
-        {/* 3-Column Card Grid */}
         {loading ? (
           <div className="flex flex-col items-center justify-center py-20 text-slate-400">
             <Loader2 className="w-8 h-8 animate-spin mb-2 text-indigo-600" />
@@ -521,7 +493,6 @@ export default function App() {
                   }`}
                 >
                   <div>
-                    {/* Header: Category Badge + Author info + Pin */}
                     <div className="flex items-center justify-between gap-2 mb-2.5">
                       <div className="flex items-center gap-1.5">
                         <span
@@ -558,8 +529,6 @@ export default function App() {
                       {note.content}
                     </p>
                   </div>
-
-                  {/* Card Footer */}
                   <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
                     <span className="inline-flex items-center gap-1">
                       <Calendar className="w-3 h-3" />
@@ -567,8 +536,6 @@ export default function App() {
                         ? new Date(note.updatedAt).toLocaleDateString()
                         : 'Today'}
                     </span>
-
-                    {/* Show Edit/Delete ONLY if authorized */}
                     {canModify ? (
                       <div className="flex items-center gap-1">
                         <button
@@ -598,8 +565,6 @@ export default function App() {
           </div>
         )}
       </main>
-
-      {/* MODAL 1: ADD / EDIT NOTE */}
       {isFormModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
           <div className="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-lg overflow-hidden">
@@ -695,8 +660,7 @@ export default function App() {
           </div>
         </div>
       )}
-
-      {/* MODAL 2: DELETE CONFIRMATION */}
+      
       {noteToDelete && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
           <div className="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-sm p-5">
